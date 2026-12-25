@@ -39,11 +39,11 @@ nav{display:flex;gap:11px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:
 .search{position:relative;margin-top:-64px;background:var(--card);border-radius:18px;padding:18px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end;box-shadow:0 12px 34px #00000022}
 @media(max-width:700px){.search{grid-template-columns:1fr}}
 </style>
-<div class="note">Website contoh: nama usaha, harga, jadwal, dan kontak belum asli.</div>
+<div class="note">Harga dan jadwal dikonfirmasi oleh admin.</div>
 <header><div class="wrap">
 <a class="logo" href="#top">Tumpak<b>Sewu</b> Tour &amp; Travel</a>
 <div class="lang" role="group" aria-label="Bahasa" data-noid><button type="button" data-l="0" lang="id">ID</button><button type="button" data-l="1" lang="en">EN</button><button type="button" data-l="2" lang="zh-CN">中文</button></div>
-<nav><a href="#virtual">Virtual tour</a><a href="#paket">Paket</a><a href="#armada">Armada</a><a href="#testimoni">Testimoni</a><a href="#jadwal">Jadwal</a><a href="#cara">Cara pesan</a><a href="#faq">Tanya jawab</a><a href="#pesan">Kontak</a></nav>
+<nav><a href="#destinasi">Destinasi</a><a href="#virtual">Virtual tour</a><a href="#paket">Paket</a><a href="#armada">Armada</a><a href="#testimoni">Testimoni</a><a href="#cara">Cara pesan</a><a href="#faq">Tanya jawab</a><a href="#pesan">Kontak</a></nav>
 </div></header>
 <div class="hero" id="top">
 <svg class="bg" viewBox="0 0 1200 500" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
@@ -53,11 +53,12 @@ nav{display:flex;gap:11px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:
 <g class="air" stroke="#fff" fill="none" stroke-linecap="round" opacity=".9"><path d="M560 205q-6 100 0 200" stroke-width="6"/><path d="M594 213q6 93 0 186" stroke-width="11"/><path d="M628 221q-6 86 0 172" stroke-width="16"/><path d="M662 229q6 100 0 200" stroke-width="6"/><path d="M696 205q-6 93 0 186" stroke-width="11"/><path d="M730 213q6 86 0 172" stroke-width="16"/><path d="M764 221q-6 100 0 200" stroke-width="6"/><path d="M798 229q6 93 0 186" stroke-width="11"/><path d="M832 205q-6 86 0 172" stroke-width="16"/><path d="M866 213q6 100 0 200" stroke-width="6"/><path d="M900 221q-6 93 0 186" stroke-width="11"/><path d="M934 229q6 86 0 172" stroke-width="16"/><path d="M968 205q-6 100 0 200" stroke-width="6"/><path d="M1002 213q6 93 0 186" stroke-width="11"/><path d="M1036 221q-6 86 0 172" stroke-width="16"/><path d="M1070 229q6 100 0 200" stroke-width="6"/><path d="M1104 205q-6 93 0 186" stroke-width="11"/><path d="M1138 213q6 86 0 172" stroke-width="16"/><path d="M1172 221q-6 100 0 200" stroke-width="6"/></g><g fill="#fff"><ellipse class="kabut" cx="580" cy="405" rx="80" ry="24" style="animation-delay:-0s"/><ellipse class="kabut" cx="690" cy="405" rx="80" ry="24" style="animation-delay:-1s"/><ellipse class="kabut" cx="800" cy="405" rx="80" ry="24" style="animation-delay:-2s"/><ellipse class="kabut" cx="910" cy="405" rx="80" ry="24" style="animation-delay:-3s"/><ellipse class="kabut" cx="1020" cy="405" rx="80" ry="24" style="animation-delay:-4s"/><ellipse class="kabut" cx="1130" cy="405" rx="80" ry="24" style="animation-delay:-5s"/></g>
 <path d="M0 370q200-70 420-10t250 40q300 30 530-10V500H0Z" fill="#0a3640"/><path d="M0 440q300-30 600 0t600-5v65H0Z" fill="#06252d"/>
 </svg>
+<img class="bgfoto" src="https://images.unsplash.com/photo-1582035011682-5857e9f5023f?fm=jpg&q=70&w=1800&auto=format&fit=crop" alt="" onerror="this.remove()">
 <div class="wrap"><h1>Liburan tinggal berangkat, urusan lain kami atur</h1>
-<p><b>Lebih dari 1.000 pelanggan dari berbagai negara.</b> Open trip, private tour, wisata luar negeri, dan umrah. Harga per orang tertulis jelas, lengkap dengan yang termasuk dan tidak.</p>
+<p><b>Lebih dari 1.000 pelanggan dari berbagai negara.</b> Private trip Tumpak Sewu, Bromo, dan Ijen. Kami melayani tur Jawa dan Bali.</p>
 <a class="btn sun" href="#virtual">Mulai virtual tour</a> <a class="btn sun" href="#paket">Lihat paket</a></div></div>
 <div class="wrap"><form class="search" id="cari">
-<div><label for="q">Mau ke mana?</label><input id="q" placeholder="Bali, Bromo, Jepang..."></div>
+<div><label for="q">Mau ke mana?</label><input id="q" placeholder="Tumpak Sewu, Bromo, Ijen..."></div>
 <div><label for="maks">Budget per orang</label><select id="maks"><option value="0">Semua</option><option value="2000000">Di bawah Rp2 juta</option><option value="6000000">Di bawah Rp6 juta</option><option value="20000000">Di bawah Rp20 juta</option></select></div>
 <div><label for="orang">Jumlah orang</label><input id="orang" type="number" min="1" value="2"></div>
 <button class="btn">Cari paket</button></form></div>
@@ -96,7 +97,10 @@ dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);max-height:88
 <div class="stats"><div><b id="angka">1.000+</b>pelanggan sudah kami layani</div></div>
 <ul class="negara"><li>Indonesia</li><li>China 中国</li><li>Vietnam Việt Nam</li><li>Thailand ไทย</li><li>Malaysia</li><li>dan negara lainnya</li></ul>
 <p class="intl" lang="en">International guests are welcome. <button type="button" class="btn sun" id="intl">Book in English</button></p></div></section>
-<section id="virtual"><div class="wrap"><h2>Virtual tour Tumpak Sewu</h2><p class="sub">Geser gambar ke kiri atau kanan, lalu ketuk angka untuk melihat penjelasan. Gambar berupa ilustrasi, bukan foto atau peta asli.</p>
+<section id="destinasi"><div class="wrap"><h2>Destinasi pilihan</h2><p class="sub">Ketuk gambar untuk melihat paketnya.</p><div class="tiles"><button type="button" class="tile" data-q="Tumpak Sewu"><img src="https://images.unsplash.com/photo-1530756894137-826d4bff825f?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="" loading="lazy" onerror="this.remove()"><span>Tumpak Sewu</span></button><button type="button" class="tile" data-q="Bromo"><img src="https://images.unsplash.com/photo-1689249550071-a7921fbb69e3?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="" loading="lazy" onerror="this.remove()"><span>Bromo</span></button><button type="button" class="tile" data-q="Ijen"><img src="https://images.unsplash.com/photo-1536146094120-8d7fcbc4c45b?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="" loading="lazy" onerror="this.remove()"><span>Ijen</span></button></div></div></section>
+<section id="kenapa"><div class="wrap"><h2>Kenapa jalan bareng kami</h2><div class="why"><div><h3>Harga jelas</h3><p>Yang termasuk dalam harga ditulis di setiap paket.</p></div><div><h3>Bisa atur rute sendiri</h3><p>Untuk keluarga, kantor, atau rombongan.</p></div><div><h3>Pesan lewat WhatsApp</h3><p>Isi formulir, lalu kirim langsung ke admin.</p></div></div></div></section>
+<section id="galeri"><div class="wrap"><h2>Galeri Tumpak Sewu, Bromo, dan Ijen</h2><div class="galeri"><img src="https://images.unsplash.com/photo-1703854138568-b0991721b139?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Tumpak Sewu" loading="lazy" onerror="this.remove()"><img src="https://images.unsplash.com/photo-1721070034470-68625e92d384?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Bromo" loading="lazy" onerror="this.remove()"><img src="https://images.unsplash.com/photo-1650409154631-2b898cdd00f4?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Tumpak Sewu" loading="lazy" onerror="this.remove()"><img src="https://images.unsplash.com/photo-1782488065464-d95e8b436430?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Bromo" loading="lazy" onerror="this.remove()"><img src="https://images.unsplash.com/photo-1536146094120-8d7fcbc4c45b?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Ijen" loading="lazy" onerror="this.remove()"><img src="https://images.unsplash.com/photo-1582035011682-5857e9f5023f?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Tumpak Sewu" loading="lazy" onerror="this.remove()"><img src="https://images.unsplash.com/photo-1531500510780-9847487a9518?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Jeep Bromo" loading="lazy" onerror="this.remove()"><img src="https://images.unsplash.com/photo-1689249550071-a7921fbb69e3?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Bromo" loading="lazy" onerror="this.remove()"></div></div></section>
+<section id="virtual"><div class="wrap"><h2>Virtual tour Tumpak Sewu</h2><p class="sub">Geser gambar ke kiri atau kanan, lalu ketuk angka untuk melihat penjelasan. Foto dan gambar bersifat ilustratif, bukan peta.</p>
 <div class="vt-tabs" id="vtt"></div><div class="view" id="view" tabindex="0" aria-label="Panorama, geser dengan tombol panah"><div class="pano" id="pano"></div></div>
 <div class="vt-bar"><button class="btn line" id="kiri">&larr; Geser</button><button class="btn line" id="kanan">Geser &rarr;</button><p id="info" role="status"></p><button class="btn" data-p="sewu">Pesan trip ini</button></div>
 <div class="vt-bar"><b>Lihat aslinya:</b><a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Air+Terjun+Tumpak+Sewu">Foto pengunjung di Google Maps</a><a class="btn line" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=tumpak+sewu+360+video">Cari video 360° di YouTube</a></div></div></section>
@@ -121,7 +125,7 @@ table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;
 <section id="testimoni"><div class="wrap"><h2>Testimoni dan foto pelanggan</h2><p class="sub" id="testi-info">Tempat ini masih kosong. Cerita dan foto akan tampil setelah pelanggan mengirimnya dan mengizinkan untuk dipasang.</p>
 <div class="geser" id="testi" tabindex="0" aria-label="Testimoni, geser dengan tombol panah"></div>
 <div class="nav-s"><button type="button" class="btn line" id="tprev" aria-label="Sebelumnya">&#8249;</button><span id="titik" data-noid></span><button type="button" class="btn line" id="tnext" aria-label="Berikutnya">&#8250;</button></div><p style="margin-top:18px"><button type="button" class="btn" id="kirimtesti">Kirim testimoni Anda</button></p></div></section>
-<section id="jadwal"><div class="wrap"><h2>Jadwal keberangkatan 2027</h2><p class="sub">Contoh jadwal open trip. Kuota diperbarui oleh admin.</p>
+<section id="jadwal" hidden><div class="wrap"><h2>Jadwal keberangkatan 2027</h2><p class="sub">Contoh jadwal open trip. Kuota diperbarui oleh admin.</p>
 <div class="tbl"><table><thead><tr><th>Tanggal</th><th>Trip</th><th>Titik kumpul</th><th>Sisa kursi</th><th></th></tr></thead><tbody id="tj"></tbody></table></div></div></section>
 
 <style>
@@ -132,13 +136,13 @@ details{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 <section id="cara"><div class="wrap"><h2>Cara pesan</h2><p class="sub">Empat langkah sampai berangkat.</p><ol class="steps">
 <li><h3>Pilih paket</h3><p>Pilih paket dan tanggal, atau minta rute sendiri.</p></li>
 <li><h3>Chat admin</h3><p>Kirim data lewat WhatsApp. Admin cek kursi dan harga akhir.</p></li>
-<li><h3>Bayar DP 30%</h3><p>Kursi dikunci setelah DP. Anda menerima invoice tertulis.</p></li>
-<li><h3>Lunasi dan berangkat</h3><p>Pelunasan paling lambat H-14. Info titik kumpul dikirim H-3.</p></li></ol></div></section>
-<section id="faq"><div class="wrap"><h2>Tanya jawab dan ketentuan</h2><p class="sub">Contoh kebijakan, sesuaikan dengan aturan usaha Anda.</p>
-<details><summary>Apakah DP bisa dikembalikan?</summary><p>Batal lebih dari 30 hari sebelum berangkat: DP kembali 50%. Kurang dari itu DP hangus, kecuali trip dibatalkan oleh kami (dikembalikan penuh). Tiket pesawat mengikuti aturan maskapai.</p></details>
-<details><summary>Bagaimana kalau kuota open trip tidak terpenuhi?</summary><p>Anda bisa pindah tanggal atau menerima pengembalian dana penuh.</p></details>
+<li><h3>Konfirmasi dan bayar</h3><p>Admin menjelaskan cara pembayaran.</p></li>
+<li><h3>Berangkat</h3><p>Anda dijemput sesuai kesepakatan.</p></li></ol></div></section>
+<section id="faq"><div class="wrap"><h2>Tanya jawab dan ketentuan</h2>
+
+
 <details><summary>Bisa atur trip untuk kantor atau keluarga?</summary><p>Bisa. Tulis jumlah peserta, tanggal, dan budget di formulir di bawah.</p></details>
-<details><summary>Dokumen apa untuk ke luar negeri?</summary><p>Umumnya paspor berlaku minimal 6 bulan dan visa sesuai negara tujuan. Admin akan mengonfirmasi syarat terbaru.</p></details></div></section>
+</div></section>
 
 <style>
 .form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}@media(max-width:600px){.form{grid-template-columns:1fr}}
@@ -157,22 +161,22 @@ footer{background:#06252d;color:#d9ecec;padding:36px 0 90px}footer a{color:#ffd1
 <a class="btn" id="wa" target="_blank" rel="noopener" hidden>Buka WhatsApp</a> <button type="button" class="btn line" id="salin">Salin pesan</button> <span id="st" role="status"></span></div>
 </div></section>
 <a class="btn sun float" href="#pesan">Pesan sekarang</a>
-<footer><div class="wrap"><h3>Tumpak Sewu Tour and Travel</h3><p id="kontak"></p></div></footer>
+<footer><div class="wrap"><h3>Tumpak Sewu Tour and Travel</h3><p id="kontak"></p><p class="kredit">Foto ilustrasi dari Unsplash: ardito ryan Harrisna, Iswanto Arif, Filipe Freitas, Andiko Baskoro, Fahrul Razi, azkiya alfaini zahro, Muhammad Wafiy, Rowan Heuvel, Iqbal Muakhid.</p></div></footer>
 
 <script src="config.js"></script>
 <script>
 // GANTI DATA USAHA DI SINI. wa: format 628xxxxxxxxxx
 const USAHA={wa:"",email:"isi email Anda",alamat:"isi alamat kantor Anda",jam:"isi jam operasional"};
 const P=[
-["sewu","Tumpak Sewu & Goa Tetes","Open trip","1 hari",450000,"fall",["Berangkat dari Malang","Gardu pandang Tumpak Sewu","Trekking turun ke dasar air terjun (opsional)","Goa Tetes, lalu kembali ke Malang"],"Transport AC, pemandu lokal, tiket masuk, makan siang"],
-["bali","Bali Santai","Domestik","4 hari 3 malam",3250000,"beach",["Tiba, check-in, sunset Jimbaran","Ubud: sawah Tegalalang dan pura","Nusa Penida","Oleh-oleh dan antar bandara"],"Hotel bintang 3, transport, sarapan, tiket wisata"],
-["bromo","Bromo Sunrise","Open trip","2 hari 1 malam",850000,"volcano",["Kumpul di Surabaya, menuju Bromo","Sunrise Penanjakan, kawah, savana, pulang"],"Transport AC, jeep, penginapan, tiket masuk"],
-["bajo","Labuan Bajo Sailing","Open trip","3 hari 2 malam",4500000,"island",["Kelor dan Manjarite","Pulau Padar dan Komodo","Pink Beach, kembali ke pelabuhan"],"Kapal menginap, makan, alat snorkeling, pemandu"],
-["jogja","Jogja Budaya","Domestik","3 hari 2 malam",1750000,"temple",["Malioboro dan Keraton","Borobudur dan lereng Merapi","Prambanan, antar stasiun"],"Hotel, transport, sarapan, tiket candi"],
-["jepang","Jepang Golden Route","Luar negeri","7 hari 5 malam",18900000,"fuji",["Terbang ke Tokyo","Asakusa dan Shibuya","Gunung Fuji","Shinkansen ke Kyoto","Fushimi Inari","Osaka","Pulang"],"Tiket pesawat, hotel, transport, tour leader"],
-["umrah","Umrah Reguler","Umrah","9 hari",32500000,"mosque",["Berangkat ke Jeddah","Umrah pertama","Ibadah di Makkah","Ziarah Makkah","Menuju Madinah","Ibadah di Masjid Nabawi","Ziarah Madinah","Persiapan pulang","Tiba di Indonesia"],"Tiket pesawat, visa, hotel, makan, muthawif"]
-].map(a=>({id:a[0],n:a[1],k:a[2],d:a[3],h:a[4],art:a[5],it:a[6],inc:a[7]}));
-const J=[["9 Jan","sewu","Malang",10],["6 Feb","sewu","Malang",14],["16–17 Jan","bromo","Surabaya",8],["13–14 Feb","bromo","Surabaya",12],["19–21 Mar","bajo","Labuan Bajo",5],["16–18 Apr","bajo","Labuan Bajo",10]];
+{id:"sewu",n:"Private Trip Tumpak Sewu dari Malang",k:"Private trip",d:"1 hari",h:650000,g:2,total:1300000,art:"fall",it:["Jemput di Malang","Jelajah Tumpak Sewu bersama pemandu","Makan siang di Tumpak Sewu","Antar kembali ke Malang"],inc:"Antar jemput Malang PP, pemandu, tiket 4 lokasi, dokumentasi foto, makan siang"},
+{id:"sby",n:"Private Trip Tumpak Sewu dari Surabaya",k:"Private trip",d:"1 hari",h:500000,g:5,total:2500000,art:"fall",it:["Jemput di Surabaya","Jelajah Tumpak Sewu bersama pemandu","Makan siang di Tumpak Sewu","Antar kembali ke Surabaya"],inc:"Antar jemput Surabaya PP, pemandu, tiket 4 lokasi, dokumentasi foto, makan siang"},
+{id:"bij",n:"Bromo, Ijen, Tumpak Sewu",k:"Private trip",d:"4 hari 3 malam",h:0,g:0,total:0,art:"volcano",it:["Jemput di Bandara Surabaya","Bromo dengan jeep","Kawah Ijen","Tumpak Sewu"],inc:"Mobil antar jemput, hotel, jeep Bromo, pemandu, tiket"},
+{id:"bromo",n:"Private Trip Bromo Sunrise",k:"Private trip",d:"1 hari",h:0,g:0,total:0,art:"volcano",it:["Jemput dini hari", "Sunrise Bromo", "Kawah Bromo dan lautan pasir", "Antar kembali"],inc:"Rincian fasilitas dikonfirmasi admin"},
+{id:"ijen",n:"Private Trip Kawah Ijen",k:"Private trip",d:"1 hari",h:0,g:0,total:0,art:"volcano",it:["Jemput tengah malam", "Pendakian ke Kawah Ijen", "Sunrise di bibir kawah", "Antar kembali"],inc:"Rincian fasilitas dikonfirmasi admin"},
+{id:"bts",n:"Bromo dan Tumpak Sewu",k:"Private trip",d:"2 hari 1 malam",h:0,g:0,total:0,art:"volcano",it:["Jemput dan menuju Bromo", "Sunrise Bromo", "Menuju Tumpak Sewu", "Jelajah Tumpak Sewu, antar kembali"],inc:"Rincian fasilitas dikonfirmasi admin"},
+{id:"bi",n:"Bromo dan Ijen",k:"Private trip",d:"3 hari 2 malam",h:0,g:0,total:0,art:"volcano",it:["Jemput dan menuju Bromo", "Sunrise Bromo", "Perjalanan ke Banyuwangi", "Kawah Ijen, antar kembali"],inc:"Rincian fasilitas dikonfirmasi admin"}
+];
+const J=[];
 USAHA.wa=(window.WA||"").replace(/\D/g,"").replace(/^0/,"62");
 const $=i=>document.getElementById(i),rp=n=>"Rp"+n.toLocaleString("id-ID");
 const A={fall:['#bfe3df','<path d="M0 40q200 30 400 0v130H0Z" fill="#245c3f"/><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M90 62v75M118 66v80M145 70v68M185 72v85M215 72v75M250 68v82M285 64v70M315 60v62" stroke-width="9"/></g><path d="M0 150q200-20 400 0v20H0Z" fill="#3b8f99"/><path d="M0 30 70 70 60 170H0ZM400 30 335 70 345 170h55Z" fill="#17402d"/>'],beach:['#8ed6e0','<circle cx="300" cy="45" r="28" fill="#ffd166"/><path d="M0 100h400v70H0Z" fill="#1493a5"/><path d="M0 130q200-30 400 20v20H0Z" fill="#f4d8a0"/><path d="M80 140q10-50 0-85" stroke="#6b4a2b" stroke-width="7" fill="none"/><path d="M80 55q-45-15-55 12 30-14 55-12 45-22 60 8-30-14-60-8Q90 20 60 18q20 14 20 37" fill="#1f7a4d"/>'],
@@ -182,13 +186,14 @@ temple:['#ffd9a0','<circle cx="320" cy="55" r="30" fill="#f4845f"/><path d="M90 
 fuji:['#cfe3f5','<circle cx="80" cy="60" r="34" fill="#e8505b"/><path d="M60 170 200 40q15-10 30 0l140 130Z" fill="#34507a"/><path d="M165 73 200 40q15-10 30 0l36 34-25-8-20 15-22-15Z" fill="#fff"/><path d="M0 155q200-20 400 0v15H0Z" fill="#e9a6b8"/>'],
 mosque:['#14456b','<circle cx="320" cy="42" r="20" fill="#ffe29a"/><circle cx="329" cy="36" r="18" fill="#14456b"/><path d="M100 170v-55h200v55ZM150 115q0-35 50-58 50 23 50 58Z" fill="#e9dcc0"/><path d="M70 170V55l9-20 9 20v115ZM312 170V55l9-20 9 20v115Z" fill="#e9dcc0"/><path d="M185 170v-25q15-25 30 0v25Z" fill="#14456b"/>']};
 let kat="Semua";
+const FOTO={"Private Trip Tumpak Sewu dari Malang": "https://images.unsplash.com/photo-1530756894137-826d4bff825f?fm=jpg&q=70&w=900&auto=format&fit=crop", "Private Trip Tumpak Sewu dari Surabaya": "https://images.unsplash.com/photo-1582035011682-5857e9f5023f?fm=jpg&q=70&w=900&auto=format&fit=crop", "Bromo, Ijen, Tumpak Sewu": "https://images.unsplash.com/photo-1689249550071-a7921fbb69e3?fm=jpg&q=70&w=900&auto=format&fit=crop", "Private Trip Bromo Sunrise": "https://images.unsplash.com/photo-1721070034470-68625e92d384?fm=jpg&q=70&w=900&auto=format&fit=crop", "Private Trip Kawah Ijen": "https://images.unsplash.com/photo-1536146094120-8d7fcbc4c45b?fm=jpg&q=70&w=900&auto=format&fit=crop", "Bromo dan Tumpak Sewu": "https://images.unsplash.com/photo-1703854138568-b0991721b139?fm=jpg&q=70&w=900&auto=format&fit=crop", "Bromo dan Ijen": "https://images.unsplash.com/photo-1782488065464-d95e8b436430?fm=jpg&q=70&w=900&auto=format&fit=crop"};
 function gambar(){const q=$("q").value.trim().toLowerCase(),m=+$("maks").value;
 const L=P.filter(p=>(kat==="Semua"||p.k===kat)&&(!m||p.h<m)&&[p.n,p.k,...p.it].flatMap(x=>[x,tr(x,1),tr(x,2)]).join().toLowerCase().includes(q));
-$("grid").innerHTML=L.map(p=>`<article class="card"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:${A[p.art][0]}">${A[p.art][1]}</svg><div class="in"><span class="meta">${p.k}, ${p.d}</span><h3>${p.n}</h3><span class="meta">${p.inc}</span><div class="price">${rp(p.h)} <small>/orang</small></div><button class="btn" data-d="${p.id}">Lihat detail</button></div></article>`).join("");
+$("grid").innerHTML=L.map(p=>`<article class="card"><div class="pic"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:${A[p.art][0]}">${A[p.art][1]}</svg>${FOTO[p.n]?`<img src="${FOTO[p.n]}" alt="${p.n}" loading="lazy" onerror="this.remove()">`:""}<span class="tag">${p.k}</span></div><div class="in"><span class="meta">${p.k}, ${p.d}</span><h3>${p.n}</h3><span class="meta">${p.inc}</span><div class="price">${p.total?`${rp(p.total)} <small>/${p.g} orang</small>`:"Tanya harga"}</div><button class="btn" data-d="${p.id}">Lihat detail</button></div></article>`).join("");
 $("kosong").hidden=L.length>0;
-$("tabs").innerHTML=["Semua","Open trip","Domestik","Luar negeri","Umrah"].map(k=>`<button class="btn line" data-k="${k}" aria-pressed="${k===kat}">${k}</button>`).join("")}
+$("tabs").innerHTML=["Semua","Private trip"].map(k=>`<button class="btn line" data-k="${k}" aria-pressed="${k===kat}">${k}</button>`).join("")}
 function buka(id){const p=P.find(x=>x.id===id),n=Math.max(1,+$("orang").value||1);
-$("isi").innerHTML=`<h2>${p.n}</h2><p class="meta">${p.k}, ${p.d}</p><h4>Itinerary</h4><ol>${p.it.map(x=>`<li>${x}</li>`).join("")}</ol><h4>Sudah termasuk</h4><p>${p.inc}</p><h4>Belum termasuk</h4><p>Pengeluaran pribadi, tip, asuransi perjalanan, dan transport ke titik kumpul (kecuali disebut di atas).</p><div class="total">Perkiraan untuk ${n} orang: <b>${rp(p.h*n)}</b><br>DP 30%: <b>${rp(p.h*n*.3)}</b></div><button class="btn sun" data-p="${p.id}">Pesan paket ini</button> <button class="btn line" data-x>Tutup</button>`;
+$("isi").innerHTML=`<h2>${p.n}</h2><p class="meta">${p.k}, ${p.d}</p><h4>Itinerary</h4><ol>${p.it.map(x=>`<li>${x}</li>`).join("")}</ol><h4>Sudah termasuk</h4><p>${p.inc}</p><h4>Belum termasuk</h4><p>Pengeluaran pribadi, tip, asuransi perjalanan, dan transport ke titik kumpul (kecuali disebut di atas).</p><div class="total">${p.total?`<b>${rp(p.total)}</b> <small>/${p.g} orang</small><br>`:""}Untuk jumlah peserta lain, tanyakan ke admin.</div><button class="btn sun" data-p="${p.id}">Pesan paket ini</button> <button class="btn line" data-x>Tutup</button>`;
 $("detail").showModal()}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
 if(d.k){kat=d.k;gambar()}else if(d.d)buka(d.d);else if("x" in d)$("detail").close();
@@ -205,7 +210,7 @@ const t=`${M_[0]} ${M_[ulas?2:1]}\n${M_[3]}: ${$("nama").value}\n${M_[4]}: ${s.o
 $("teks").value=t;$("hasil").hidden=false;$("st").textContent=USAHA.wa?"":"Nomor WhatsApp belum diisi pemilik website.";
 if(USAHA.wa){const u=`https://wa.me/${USAHA.wa}?text=${encodeURIComponent(t)}`;$("wa").hidden=false;$("wa").href=u;window.open(u,"_blank","noopener")}});
 $("salin").onclick=async()=>{try{await navigator.clipboard.writeText($("teks").value);$("st").textContent="Pesan tersalin."}catch{$("teks").select();$("st").textContent="Tekan Ctrl+C untuk menyalin."}};
-$("kontak").textContent=`WhatsApp: ${USAHA.wa||"isi nomor Anda"} · Email: ${USAHA.email} · Alamat: ${USAHA.alamat} · Jam: ${USAHA.jam}`;
+$("kontak").textContent=`CV. Tumpaksewu Tour · WhatsApp: ${window.WA} · Instagram: @tumpaksewu_tour`;
 // Virtual tour: ilustrasi dibuat dengan SVG
 const fall=(x,y,h,w)=>`<path d="M${x} ${y}q${w/3} ${h/2} 0 ${h}" stroke="#fff" stroke-width="${w}" stroke-linecap="round" fill="none" opacity=".9"/><ellipse cx="${x}" cy="${y+h}" rx="${w*2}" ry="${w}" fill="#fff" opacity=".55"/>`;
 const air=(a,n,y,h)=>Array.from({length:n},(_,i)=>fall(a+i*47+(i%3)*9,y+(i%4)*9,h-(i%5)*14,7+(i%3)*5)).join("");
@@ -220,8 +225,9 @@ const S=[
  [[48,79,"Di dasar lembah percikan air sangat kuat. Ikuti arahan pemandu soal jarak aman."],[81,88,"Saat hujan, debit sungai bisa naik cepat. Trip ke dasar dibatalkan bila kondisi tidak aman."]]],
 ["Goa Tetes",bg('#2b3b33','#1d2a26')+'<path d="M180 500Q210 60 800 70t620 430Z" fill="#8a6d46"/><path d="M430 500Q470 190 800 190t380 310Z" fill="#241a14"/>'+air(440,16,120,260)+'<path d="M0 420q800-40 1600 0v80H0Z" fill="#3c8a86"/>'+leaf(20,'#24543a',30),
  [[50,62,"Goa Tetes: dinding batu dengan air yang menetes dan mengalir di depannya."],[29,86,"Batu di sini licin. Berjalan pelan dan berpegangan."]]]];
+const FVT={0:"https://images.unsplash.com/photo-1703854138568-b0991721b139?fm=jpg&q=70&w=1800&auto=format&fit=crop",2:"https://images.unsplash.com/photo-1650409154631-2b898cdd00f4?fm=jpg&q=70&w=1800&auto=format&fit=crop"};
 let sc=0;const view=$("view"),pano=$("pano");
-function adegan(i){sc=i;pano.innerHTML=`<svg viewBox="0 0 1600 500" preserveAspectRatio="none" role="img" aria-label="Ilustrasi ${S[i][0]}">${S[i][1]}</svg>`+S[i][2].map((h,k)=>`<button type="button" class="hot" style="left:${h[0]}%;top:${h[1]}%" data-h="${k}" aria-label="Info ${k+1}">${k+1}</button>`).join("");
+function adegan(i){sc=i;pano.innerHTML=`<svg viewBox="0 0 1600 500" preserveAspectRatio="none" role="img" aria-label="Ilustrasi ${S[i][0]}">${S[i][1]}</svg>`+(FVT[i]?`<img src="${FVT[i]}" alt="${S[i][0]}" draggable="false" onerror="this.remove()">`:"")+S[i][2].map((h,k)=>`<button type="button" class="hot" style="left:${h[0]}%;top:${h[1]}%" data-h="${k}" aria-label="Info ${k+1}">${k+1}</button>`).join("");
 $("vtt").innerHTML=S.map((x,k)=>`<button class="btn line" data-s="${k}" aria-pressed="${k===i}">${x[0]}</button>`).join("");
 $("info").textContent=`${S[i][0]}: ketuk angka di gambar.`;view.scrollLeft=(view.scrollWidth-view.clientWidth)/2}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;if("s" in d)adegan(+d.s);if("h" in d)$("info").textContent=S[sc][2][d.h][2]});
@@ -235,13 +241,14 @@ const M=[["Mobil keluarga","4–6 penumpang","Private tour dan antar jemput",'<p
 ["Minibus","10–14 penumpang","Open trip dan rombongan keluarga",'<path d="M15 90V35q0-10 12-10h125l38 35v30Z"/>',[50,158]],
 ["Bus sedang","25–31 penumpang","Outing kantor dan study tour",'<rect x="8" y="14" width="190" height="76" rx="10"/>',[42,162]],
 ["Jeep 4x4","4–5 penumpang","Bromo dan medan pegunungan",'<path d="M30 90V58h35l8-30h65l10 30 32 6v26Z"/>',[62,158]]];
-$("mobil").innerHTML=M.map(m=>`<article class="card car"><svg viewBox="0 0 210 110" aria-hidden="true"><g fill="currentColor">${m[3]}</g><path d="M82 40h22v18H74ZM112 40h24l8 18h-32Z" fill="#dff3f5"/>${roda(m[4])}</svg><h3>${m[0]}</h3><p class="meta">${m[1]}. ${m[2]}.</p></article>`).join("");
+$("mobil").innerHTML=M.map(m=>`<article class="card car">${m[0]==="Jeep 4x4"?`<img class="armada" src="https://images.unsplash.com/photo-1531500510780-9847487a9518?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Jeep di Bromo" loading="lazy">`:""}<svg ${m[0]==="Jeep 4x4"?"hidden":""} viewBox="0 0 210 110" aria-hidden="true"><g fill="currentColor">${m[3]}</g><path d="M82 40h22v18H74ZM112 40h24l8 18h-32Z" fill="#dff3f5"/>${roda(m[4])}</svg><h3>${m[0]}</h3><p class="meta">${m[1]}. ${m[2]}.</p></article>`).join("");
 // Testimoni ASLI saja, dengan izin pelanggan. Taruh file foto/video di folder yang sama dengan index.html.
 // Contoh: {nama:"",trip:"",cerita:"",foto:"foto1.jpg"} atau {nama:"",trip:"",cerita:"",video:"video1.mp4"}
 const TESTI=[];
 const aman=t=>String(t).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 $("testi").innerHTML=TESTI.length?TESTI.map(t=>`<figure class="card car">${t.video?`<video src="${aman(t.video)}" controls playsinline preload="metadata"></video>`:t.foto?`<img src="${aman(t.foto)}" alt="Foto ${aman(t.nama)}">`:""}<blockquote data-noid>${aman(t.cerita)}</blockquote><figcaption class="meta" data-noid>${aman(t.nama)}, ${aman(t.trip)}</figcaption></figure>`).join("")
 :[["foto",1],["video",1],["foto",2],["video",2],["foto",3],["video",3]].map(([j,i])=>`<div class="slot"><div class="foto"><div>${j==="video"?'<div class="play" data-noid>&#9654;</div>':""}<span>${j==="video"?"Video":"Foto"} pelanggan ${i}</span></div></div>Testimoni asli pelanggan akan tampil di sini.</div>`).join("");
+if(!TESTI.length)$("testi").innerHTML=["Tumpak Sewu","Bromo","Ijen"].map(t=>`<figure class="card car contoh"><div class="kotak"><b>CONTOH</b><span>Foto atau video tamu</span></div><blockquote>Di sini akan tampil cerita tamu tentang trip ${t}.</blockquote><figcaption class="meta">Nama tamu, asal kota atau negara</figcaption></figure>`).join("");
 const G=$("testi");let N=G.children.length;$("titik").innerHTML="<i></i>".repeat(N);
 const langkah=()=>G.children[1]?G.children[1].offsetLeft-G.children[0].offsetLeft:G.clientWidth;
 const kini=()=>G.scrollLeft>=G.scrollWidth-G.clientWidth-4?N-1:Math.round(G.scrollLeft/langkah());
@@ -266,9 +273,14 @@ const D={
 "Open trip, private tour, wisata luar negeri, dan umrah. Harga per orang tertulis jelas, lengkap dengan yang termasuk dan tidak.":["Open trips, private tours, overseas travel and umrah. Clear per-person prices showing what is and isn't included.","拼团、私人定制、出境游和副朝（Umrah）。人均价格清楚，包含与不包含项目一目了然。"],
 "Mulai virtual tour":["Start virtual tour","开始虚拟游览"],"Lihat paket":["View packages","查看套餐"],
 "Mau ke mana?":["Where to?","想去哪里？"],"Budget per orang":["Budget per person","人均预算"],"Jumlah orang":["Travellers","人数"],"Semua":["All","全部"],"Di bawah Rp2 juta":["Under Rp2 million","200万印尼盾以下"],"Di bawah Rp6 juta":["Under Rp6 million","600万印尼盾以下"],"Di bawah Rp20 juta":["Under Rp20 million","2000万印尼盾以下"],"Cari paket":["Search","搜索套餐"],"Bali, Bromo, Jepang...":["Bali, Bromo, Japan...","巴厘岛、布罗莫、日本……"],
+"Destinasi": ["Destinations", "目的地"], "Destinasi pilihan": ["Popular destinations", "热门目的地"], "Ketuk gambar untuk melihat paketnya.": ["Tap a picture to see its trips.", "点击图片查看行程。"], "Jepang": ["Japan", "日本"], "Kenapa jalan bareng kami": ["Why travel with us", "为什么选择我们"], "Harga jelas": ["Clear prices", "价格透明"], "Yang termasuk dalam harga ditulis di setiap paket.": ["Each package lists what the price includes.", "每个套餐都列明价格包含的项目。"], "Bisa atur rute sendiri": ["Custom routes", "可定制路线"], "Untuk keluarga, kantor, atau rombongan.": ["For families, companies or groups.", "适合家庭、公司或团体。"], "Pesan lewat WhatsApp": ["Book on WhatsApp", "通过 WhatsApp 预订"], "Isi formulir, lalu kirim langsung ke admin.": ["Fill in the form and send it straight to us.", "填写表格后直接发送给客服。"], "Foto ilustrasi dari Unsplash: ardito ryan Harrisna, Iswanto Arif, Filipe Freitas, Andiko Baskoro.": ["Illustrative photos from Unsplash: ardito ryan Harrisna, Iswanto Arif, Filipe Freitas, Andiko Baskoro.", "示意图片来自 Unsplash：ardito ryan Harrisna、Iswanto Arif、Filipe Freitas、Andiko Baskoro。"],
+"Private trip": ["Private trip", "私人定制团"], "Private Trip Tumpak Sewu dari Malang": ["Tumpak Sewu private trip from Malang", "玛琅出发 Tumpak Sewu 私人团"], "Private Trip Tumpak Sewu dari Surabaya": ["Tumpak Sewu private trip from Surabaya", "泗水出发 Tumpak Sewu 私人团"], "Jemput di Malang": ["Pick-up in Malang", "玛琅接送"], "Jemput di Surabaya": ["Pick-up in Surabaya", "泗水接送"], "Jelajah Tumpak Sewu bersama pemandu": ["Explore Tumpak Sewu with a guide", "导游带领游览 Tumpak Sewu"], "Makan siang di Tumpak Sewu": ["Lunch at Tumpak Sewu", "在 Tumpak Sewu 用午餐"], "Antar kembali ke Malang": ["Return to Malang", "送回玛琅"], "Antar kembali ke Surabaya": ["Return to Surabaya", "送回泗水"], "Antar jemput Malang PP, pemandu, tiket 4 lokasi, dokumentasi foto, makan siang": ["Return transfer from Malang, guide, tickets for 4 sites, photos, lunch", "玛琅往返接送、导游、4个景点门票、拍照、午餐"], "Antar jemput Surabaya PP, pemandu, tiket 4 lokasi, dokumentasi foto, makan siang": ["Return transfer from Surabaya, guide, tickets for 4 sites, photos, lunch", "泗水往返接送、导游、4个景点门票、拍照、午餐"], "Jemput di Bandara Surabaya": ["Pick-up at Surabaya airport", "泗水机场接机"], "Bromo dengan jeep": ["Bromo by jeep", "乘吉普车游 Bromo"], "Kawah Ijen": ["Ijen crater", "Ijen 火山口"], "Mobil antar jemput, hotel, jeep Bromo, pemandu, tiket": ["Shuttle car, hotel, Bromo jeep, guide, tickets", "接送车、酒店、Bromo 吉普车、导游、门票"], "/2 orang": ["/2 people", "/2人"], "/5 orang": ["/5 people", "/5人"], "Tanya harga": ["Ask for price", "价格请咨询"], "Untuk jumlah peserta lain, tanyakan ke admin.": ["For other group sizes, ask us.", "其他人数请咨询客服。"], "Konfirmasi dan bayar": ["Confirm and pay", "确认并付款"], "Admin menjelaskan cara pembayaran.": ["We explain how to pay.", "客服说明付款方式。"], "Berangkat": ["Set off", "出发"], "Anda dijemput sesuai kesepakatan.": ["We pick you up as agreed.", "按约定时间接您。"], "Private trip Tumpak Sewu, Bromo, dan Ijen. Kami melayani tur Jawa dan Bali.": ["Private trips to Tumpak Sewu, Bromo and Ijen. We run tours in Java and Bali.", "Tumpak Sewu、Bromo、Ijen 私人定制团，提供爪哇和巴厘岛旅游服务。"], "Harga dan jadwal dikonfirmasi oleh admin.": ["Prices and dates are confirmed by our admin.", "价格和日期以客服确认为准。"],
+"Private Trip Bromo Sunrise": ["Bromo sunrise private trip", "Bromo 日出私人团"], "Private Trip Kawah Ijen": ["Ijen crater private trip", "Ijen 火山口私人团"], "Bromo dan Tumpak Sewu": ["Bromo and Tumpak Sewu", "Bromo 和 Tumpak Sewu"], "Bromo dan Ijen": ["Bromo and Ijen", "Bromo 和 Ijen"], "Jemput dini hari": ["Pre-dawn pick-up", "凌晨接送"], "Sunrise Bromo": ["Bromo sunrise", "Bromo 日出"], "Kawah Bromo dan lautan pasir": ["Bromo crater and sea of sand", "Bromo 火山口与沙海"], "Antar kembali": ["Drop-off", "送回"], "Jemput tengah malam": ["Midnight pick-up", "午夜接送"], "Pendakian ke Kawah Ijen": ["Hike to Ijen crater", "徒步登 Ijen 火山口"], "Sunrise di bibir kawah": ["Sunrise on the crater rim", "在火山口边缘看日出"], "Jemput dan menuju Bromo": ["Pick-up and drive to Bromo", "接送前往 Bromo"], "Menuju Tumpak Sewu": ["Drive to Tumpak Sewu", "前往 Tumpak Sewu"], "Jelajah Tumpak Sewu, antar kembali": ["Explore Tumpak Sewu, drop-off", "游览 Tumpak Sewu 后送回"], "Perjalanan ke Banyuwangi": ["Drive to Banyuwangi", "前往外南梦"], "Kawah Ijen, antar kembali": ["Ijen crater, drop-off", "游览 Ijen 后送回"], "Rincian fasilitas dikonfirmasi admin": ["Inclusions are confirmed by our admin", "包含项目以客服确认为准"],
+"Galeri Tumpak Sewu, Bromo, dan Ijen": ["Tumpak Sewu, Bromo and Ijen gallery", "Tumpak Sewu、Bromo、Ijen 图集"], "Foto ilustrasi dari Unsplash: ardito ryan Harrisna, Iswanto Arif, Filipe Freitas, Andiko Baskoro, Fahrul Razi, azkiya alfaini zahro, Muhammad Wafiy, Rowan Heuvel, Iqbal Muakhid.": ["Illustrative photos from Unsplash: ardito ryan Harrisna, Iswanto Arif, Filipe Freitas, Andiko Baskoro, Fahrul Razi, azkiya alfaini zahro, Muhammad Wafiy, Rowan Heuvel, Iqbal Muakhid.", "示意图片来自 Unsplash：ardito ryan Harrisna, Iswanto Arif, Filipe Freitas, Andiko Baskoro, Fahrul Razi, azkiya alfaini zahro, Muhammad Wafiy, Rowan Heuvel, Iqbal Muakhid。"],
+"CONTOH": ["SAMPLE", "示例"], "Foto atau video tamu": ["Guest photo or video", "客人照片或视频"], "Nama tamu, asal kota atau negara": ["Guest name, city or country", "客人姓名、城市或国家"], "Di sini akan tampil cerita tamu tentang trip Tumpak Sewu.": ["A guest's story about the Tumpak Sewu trip will appear here.", "这里将显示客人的 Tumpak Sewu 行程体验。"], "Di sini akan tampil cerita tamu tentang trip Bromo.": ["A guest's story about the Bromo trip will appear here.", "这里将显示客人的 Bromo 行程体验。"], "Di sini akan tampil cerita tamu tentang trip Ijen.": ["A guest's story about the Ijen trip will appear here.", "这里将显示客人的 Ijen 行程体验。"],
 "Dipercaya tamu dari berbagai negara":["Trusted by guests from many countries","深受各国游客信赖"],"pelanggan sudah kami layani":["customers served","位客户已接受我们的服务"],"dan negara lainnya":["and more","及其他国家"],"Indonesia":["Indonesia","印度尼西亚"],
 "Virtual tour Tumpak Sewu":["Tumpak Sewu virtual tour","Tumpak Sewu 瀑布虚拟游览"],
-"Geser gambar ke kiri atau kanan, lalu ketuk angka untuk melihat penjelasan. Gambar berupa ilustrasi, bukan foto atau peta asli.":["Drag the picture left or right, then tap a number for details. These are illustrations, not real photos or maps.","左右拖动画面，点击数字查看说明。画面为插图，并非实景照片或地图。"],
+"Geser gambar ke kiri atau kanan, lalu ketuk angka untuk melihat penjelasan. Foto dan gambar bersifat ilustratif, bukan peta.":["Drag the picture left or right, then tap a number for details. Photos and drawings are illustrative, not a map.","左右拖动画面，点击数字查看说明。图片仅供示意，并非地图。"],
 "Gardu pandang":["Viewpoint","观景台"],"Jalur turun":["Path down","下山步道"],"Dasar air terjun":["Waterfall base","瀑布底部"],"Goa Tetes":["Tetes Cave","Tetes 洞"],
 "← Geser":["← Left","← 向左"],"Geser →":["Right →","向右 →"],"Pesan trip ini":["Book this trip","预订此行程"],"Lihat aslinya:":["See the real place:","查看实景："],"Foto pengunjung di Google Maps":["Visitor photos on Google Maps","谷歌地图游客照片"],"Cari video 360° di YouTube":["Find 360° videos on YouTube","在 YouTube 搜索360°视频"],
 "Gunung Semeru berada di kejauhan. Sungai Glidik yang membentuk air terjun ini berhulu di sana.":["Mount Semeru stands in the distance. The Glidik River that forms the falls starts there.","远处是塞梅鲁火山。形成瀑布的 Glidik 河发源于此。"],
@@ -353,6 +365,30 @@ api("testimoni?select=nama,trip,cerita,foto,video&disetujui=eq.true&order=dibuat
 }
 gambar();
 bahasa(L);
+</script>
+<style>
+header{background:#fff}
+.hero img.bgfoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic{position:relative;aspect-ratio:4/3}.card .pic svg{position:absolute;inset:0;width:100%;height:100%}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:12px;top:12px;background:#fff;color:#06252d;font:700 .75rem 'Plus Jakarta Sans',sans-serif;border-radius:6px;padding:4px 10px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{position:relative;aspect-ratio:4/5;border:0;border-radius:14px;overflow:hidden;padding:0;background:#0b5d6b;cursor:pointer}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile span{position:absolute;inset:auto 0 0 0;padding:28px 12px 12px;background:linear-gradient(#0000,#000b);color:#fff;font:800 1.15rem 'Bricolage Grotesque',sans-serif;text-align:left}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.why div{border-top:3px solid var(--sun);padding-top:12px}
+@media(min-width:701px){header .lang{margin-left:auto}header nav{order:3;width:100%}header nav{font-size:.92rem}header .wrap{column-gap:10px}header nav a{padding-left:0;padding-right:0;margin-right:2px}}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:1fr}
+header nav{flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;width:100%;min-width:0;scrollbar-width:none}
+body:not(.turun) .apung{display:none!important}
+table{font-size:.82rem}th,td{padding:10px 8px!important}}
+.galeri{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.galeri img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}@media(max-width:700px){.galeri{grid-template-columns:repeat(2,1fr)}}
+.pano>img,.car>img.armada{object-fit:cover}.pano>img{position:absolute;inset:0;width:100%;height:100%}.car svg[hidden]{display:none}.car>img.armada{width:100%;aspect-ratio:21/11;border-radius:10px}
+.contoh{border:2px dashed #bbb}.contoh .kotak{display:grid;place-content:center;text-align:center;gap:4px;aspect-ratio:16/10;background:#eee;color:#555;border-radius:10px}.contoh .kotak b{font-size:1.4rem;letter-spacing:.1em}
+</style>
+<script>
+document.addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;const q=document.getElementById("q");q.value=t.dataset.q;document.getElementById("maks").value="0";document.getElementById("cari").requestSubmit()});
+addEventListener("scroll",()=>document.body.classList.toggle("turun",scrollY>500),{passive:true});
+document.querySelectorAll("a,button").forEach(x=>{if(getComputedStyle(x).position==="fixed")x.classList.add("apung")});
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r)).then(()=>document.querySelectorAll('input,textarea:not([readonly]),select').forEach(e=>{was[e.id]=v(e)}));addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))])}))},true);h?.ready(async d=>{await L;d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a){e.value=b;e.dispatchEvent(new Event('input',{bubbles:true}))}})})</script>
 </body>
