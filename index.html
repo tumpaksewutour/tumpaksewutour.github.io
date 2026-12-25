@@ -121,7 +121,7 @@ table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;
 .play{width:56px;height:56px;border-radius:50%;background:var(--sea);color:var(--on-sea);display:grid;place-items:center;font-size:1.3rem;margin:0 auto 8px}
 .foto{text-align:center;aspect-ratio:4/3;display:grid;place-items:center;background:var(--bg);border-radius:10px;margin-bottom:12px;font-size:.9rem}
 </style>
-<section id="armada"><div class="wrap"><h2>Armada</h2><p class="sub">Contoh jenis kendaraan dan kapasitas. Sesuaikan dengan unit yang benar-benar tersedia.</p><div class="grid" id="mobil"></div></div></section>
+<section id="armada"><div class="wrap"><h2>Armada</h2><p class="sub">Contoh jenis kendaraan dan kapasitas. Sesuaikan dengan unit yang benar-benar tersedia.</p><div class="grid" id="mobil"></div></div><div class="wrap"><p class="meta">Foto mobil hanya contoh. Innova: <a href="https://commons.wikimedia.org/wiki/File:2011_Toyota_Innova_2.5_V_in_Pearl_White,_front_left.jpg">Ethan Llamas</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Hiace: <a href="https://commons.wikimedia.org/wiki/File:2020_Toyota_HiAce_(front).jpg">User3204</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Wikimedia Commons, dipotong agar pas.</p></div></section>
 <section id="testimoni"><div class="wrap"><h2>Testimoni dan foto pelanggan</h2><p class="sub" id="testi-info">Tempat ini masih kosong. Cerita dan foto akan tampil setelah pelanggan mengirimnya dan mengizinkan untuk dipasang.</p>
 <div class="geser" id="testi" tabindex="0" aria-label="Testimoni, geser dengan tombol panah"></div>
 <div class="nav-s"><button type="button" class="btn line" id="tprev" aria-label="Sebelumnya">&#8249;</button><span id="titik" data-noid></span><button type="button" class="btn line" id="tnext" aria-label="Berikutnya">&#8250;</button></div><p style="margin-top:18px"><button type="button" class="btn" id="kirimtesti">Kirim testimoni Anda</button></p></div></section>
@@ -156,7 +156,7 @@ footer{background:#06252d;color:#d9ecec;padding:36px 0 90px}footer a{color:#ffd1
 <div><label for="tgl">Rencana tanggal</label><input id="tgl" type="date" min="2027-01-01"></div>
 <div><label for="jml">Jumlah peserta</label><input id="jml" type="number" min="1" value="2" required></div>
 <div class="full"><label for="cat">Catatan</label><textarea id="cat" rows="3" placeholder="Permintaan makanan, kamar, penjemputan..."></textarea></div>
-<div class="full"><button class="btn sun">Buat pesan pemesanan</button></div></form>
+<div class="full"><p class="meta">Data di formulir ini disimpan untuk memproses pesanan Anda.</p><button class="btn sun">Buat pesan pemesanan</button></div></form>
 <div class="box" id="hasil" hidden><label for="teks">Pesan Anda</label><textarea id="teks" rows="7" readonly></textarea>
 <a class="btn" id="wa" target="_blank" rel="noopener" hidden>Buka WhatsApp</a> <button type="button" class="btn line" id="salin">Salin pesan</button> <span id="st" role="status"></span></div>
 </div></section>
@@ -208,6 +208,7 @@ const M_=[["Halo Tumpak Sewu Tour and Travel,","saya ingin pesan trip.","saya in
 const ulas=TULIS.some(x=>$("cat").value.startsWith(x));
 const t=`${M_[0]} ${M_[ulas?2:1]}\n${M_[3]}: ${$("nama").value}\n${M_[4]}: ${s.options[s.selectedIndex].text}\n${M_[5]}: ${$("tgl").value||M_[9]}\n${M_[6]}: ${$("jml").value} ${M_[7]}\n${M_[8]}: ${$("cat").value||"-"}`;
 $("teks").value=t;$("hasil").hidden=false;$("st").textContent=USAHA.wa?"":"Nomor WhatsApp belum diisi pemilik website.";
+if(window.SUPABASE)fetch(`${window.SUPABASE.url}/rest/v1/pesanan`,{method:"POST",keepalive:true,headers:{apikey:window.SUPABASE.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({nama:$("nama").value.trim().slice(0,100),paket:s.options[s.selectedIndex].text.slice(0,100),tanggal:$("tgl").value||null,peserta:Math.min(500,Math.max(1,Math.round(+$("jml").value)||1)),catatan:$("cat").value.slice(0,1000),bahasa:["id","en","zh"][L]})}).catch(()=>{});
 if(USAHA.wa){const u=`https://wa.me/${USAHA.wa}?text=${encodeURIComponent(t)}`;$("wa").hidden=false;$("wa").href=u;window.open(u,"_blank","noopener")}});
 $("salin").onclick=async()=>{try{await navigator.clipboard.writeText($("teks").value);$("st").textContent="Pesan tersalin."}catch{$("teks").select();$("st").textContent="Tekan Ctrl+C untuk menyalin."}};
 $("kontak").textContent=`CV. Tumpaksewu Tour · WhatsApp: ${window.WA} · Instagram: @tumpaksewu_tour`;
@@ -237,11 +238,12 @@ addEventListener("pointermove",e=>{if(px!==null){view.scrollLeft-=e.clientX-px;p
 adegan(0);
 // Armada
 const roda=x=>x.map(c=>`<circle cx="${c}" cy="92" r="14" fill="#1d2b30" stroke="#fff" stroke-width="4"/>`).join("");
-const M=[["Mobil keluarga","4–6 penumpang","Private tour dan antar jemput",'<path d="M25 90V65l30-5 25-28h60l28 28 22 8v22Z"/>',[60,155]],
-["Minibus","10–14 penumpang","Open trip dan rombongan keluarga",'<path d="M15 90V35q0-10 12-10h125l38 35v30Z"/>',[50,158]],
+const M=[["Toyota Innova","4–6 penumpang","Private tour dan antar jemput",'<path d="M25 90V65l30-5 25-28h60l28 28 22 8v22Z"/>',[60,155]],
+["Toyota Hiace","10–14 penumpang","Open trip dan rombongan keluarga",'<path d="M15 90V35q0-10 12-10h125l38 35v30Z"/>',[50,158]],
 ["Bus sedang","25–31 penumpang","Outing kantor dan study tour",'<rect x="8" y="14" width="190" height="76" rx="10"/>',[42,162]],
 ["Jeep 4x4","4–5 penumpang","Bromo dan medan pegunungan",'<path d="M30 90V58h35l8-30h65l10 30 32 6v26Z"/>',[62,158]]];
-$("mobil").innerHTML=M.map(m=>`<article class="card car">${m[0]==="Jeep 4x4"?`<img class="armada" src="https://images.unsplash.com/photo-1531500510780-9847487a9518?fm=jpg&q=70&w=700&auto=format&fit=crop" alt="Jeep di Bromo" loading="lazy">`:""}<svg ${m[0]==="Jeep 4x4"?"hidden":""} viewBox="0 0 210 110" aria-hidden="true"><g fill="currentColor">${m[3]}</g><path d="M82 40h22v18H74ZM112 40h24l8 18h-32Z" fill="#dff3f5"/>${roda(m[4])}</svg><h3>${m[0]}</h3><p class="meta">${m[1]}. ${m[2]}.</p></article>`).join("");
+const FM={"Toyota Innova":"https://commons.wikimedia.org/wiki/Special:FilePath/2011_Toyota_Innova_2.5_V_in_Pearl_White%2C_front_left.jpg?width=960","Toyota Hiace":"https://commons.wikimedia.org/wiki/Special:FilePath/2020_Toyota_HiAce_%28front%29.jpg?width=960","Jeep 4x4":"https://images.unsplash.com/photo-1531500510780-9847487a9518?fm=jpg&q=70&w=700&auto=format&fit=crop"};
+$("mobil").innerHTML=M.map(m=>`<article class="card car">${FM[m[0]]?`<img class="armada" src="${FM[m[0]]}" alt="${m[0]}" loading="lazy" onerror="this.nextElementSibling.removeAttribute('hidden');this.remove()">`:""}<svg ${FM[m[0]]?"hidden":""} viewBox="0 0 210 110" aria-hidden="true"><g fill="currentColor">${m[3]}</g><path d="M82 40h22v18H74ZM112 40h24l8 18h-32Z" fill="#dff3f5"/>${roda(m[4])}</svg><h3>${m[0]}</h3><p class="meta">${m[1]}. ${m[2]}.</p></article>`).join("");
 // Testimoni ASLI saja, dengan izin pelanggan. Taruh file foto/video di folder yang sama dengan index.html.
 // Contoh: {nama:"",trip:"",cerita:"",foto:"foto1.jpg"} atau {nama:"",trip:"",cerita:"",video:"video1.mp4"}
 const TESTI=[];

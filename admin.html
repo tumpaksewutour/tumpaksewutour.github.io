@@ -1,0 +1,43 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin Tumpak Sewu Tour</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f2f6f5;color:#0c2b33}main{max-width:760px;margin:auto;padding:16px}
+h1{font-size:1.3rem}.card{background:#fff;border-radius:12px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002;overflow-wrap:anywhere}
+input,textarea,select{font:inherit;width:100%;box-sizing:border-box;padding:10px;border:1px solid #bbb;border-radius:8px;margin:4px 0 10px}
+button{font:inherit;padding:9px 14px;border:0;border-radius:99px;background:#0b5c6b;color:#fff;cursor:pointer;margin:4px 6px 0 0}
+button.g{background:#e3eceb;color:#0c2b33}button.h{background:#a33}.r{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}small{color:#567}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Admin Tumpak Sewu Tour</h1>
+<form id="login" class="card"><label>Email<input id="em" type="email" required autocomplete="username"></label><label>Kata sandi<input id="pw" type="password" required autocomplete="current-password"></label><button>Masuk</button></form>
+<p id="st" role="status"></p>
+<div id="app" hidden>
+<div><button id="tabP">Pesanan</button><button id="tabT" class="g">Testimoni</button><button id="muat" class="g">Muat ulang</button><button id="keluar" class="g">Keluar</button></div>
+<form id="baru" class="card" hidden><b>Tambah testimoni asli (dengan izin tamu)</b><label>Nama<input name="nama" required minlength="2" maxlength="60"></label><label>Trip<input name="trip" required minlength="2" maxlength="100"></label><label>Cerita<textarea name="cerita" rows="3" required minlength="10" maxlength="600"></textarea></label><label>Link foto (boleh kosong)<input name="foto" type="url"></label><button>Simpan dan tampilkan</button></form>
+<div id="daftar"></div></div>
+</main>
+<script src="config.js"></script>
+<script>
+const $=i=>document.getElementById(i),SB=window.SUPABASE;
+let tok="",tab="pesanan";try{tok=sessionStorage.getItem("tok")||""}catch{}
+const simpan=t=>{tok=t;try{t?sessionStorage.setItem("tok",t):sessionStorage.removeItem("tok")}catch{}};
+async function api(path,opt={}){const r=await fetch(SB.url+path,{...opt,headers:{apikey:SB.key,"Content-Type":"application/json",...(tok&&{Authorization:"Bearer "+tok}),...opt.headers}});
+if(r.status===401){keluar();throw new Error("Sesi habis, silakan masuk lagi.")}if(!r.ok)throw new Error("Gagal ("+r.status+")");const t=await r.text();return t?JSON.parse(t):null}
+const el=(tag,isi,cls)=>{const e=document.createElement(tag);if(isi!=null)e.textContent=isi;if(cls)e.className=cls;return e};
+const pesan=m=>$("st").textContent=m;
+const jalan=async f=>{try{await f()}catch(e){pesan(e.message)}};
+const ubah=(t,id,body)=>jalan(async()=>{const r=await api(`/rest/v1/${t}?id=eq.${id}`,{method:body?"PATCH":"DELETE",body:body&&JSON.stringify(body),headers:{Prefer:"return=representation"}});if(!r.length)throw new Error("Tidak ada data yang berubah.");await muat()});
+const tombol=(k,teks,cls,fn)=>{const b=el("button",teks,cls);b.type="button";b.onclick=fn;k.append(b)};
+function hapus(k,t,id){tombol(k,"Hapus","h",()=>confirm("Hapus permanen data ini?")&&ubah(t,id))}
+async function muat(){const d=await api(`/rest/v1/${tab}?select=*&order=dibuat.desc&limit=200`),L=$("daftar");L.replaceChildren();pesan(d.length?d.length+" data":"Belum ada data.");
+for(const x of d){const k=el("div",null,"card"),h=el("div",null,"r");h.append(el("b",x.nama),el("small",new Date(x.dibuat).toLocaleString("id-ID")));k.append(h);
+if(tab==="pesanan"){k.append(el("div",x.paket),el("div",`Tanggal: ${x.tanggal||"belum pasti"} · ${x.peserta} orang`),el("div","Catatan: "+(x.catatan||"-")));
+const s=el("select");s.setAttribute("aria-label","Status");for(const v of ["baru","dihubungi","selesai","batal"])s.add(new Option(v,v,false,v===x.status));s.onchange=()=>ubah(tab,x.id,{status:s.value});k.append(s)}
+else{k.append(el("div",x.trip),el("p",x.cerita),el("small",x.disetujui?"Tampil di web":"Menunggu persetujuan"),el("br"));tombol(k,x.disetujui?"Sembunyikan":"Setujui","",()=>ubah(tab,x.id,{disetujui:!x.disetujui}))}
+hapus(k,tab,x.id);L.append(k)}}
+const pilih=t=>{tab=t;$("baru").hidden=t!=="testimoni";$("tabP").className=t==="pesanan"?"":"g";$("tabT").className=t==="testimoni"?"":"g";$("daftar").replaceChildren();return jalan(muat)};
+function keluar(){simpan("");$("app").hidden=true;$("login").hidden=false;$("daftar").replaceChildren()}
+async function masuk(){const a=await api("/rest/v1/admin?select=user_id");if(!a.length){keluar();throw new Error("Akun ini belum terdaftar sebagai admin.")}$("login").hidden=true;$("app").hidden=false;await pilih("pesanan")}
+$("login").onsubmit=e=>{e.preventDefault();jalan(async()=>{simpan("");let j;try{j=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:$("em").value,password:$("pw").value})})}catch{throw new Error("Email atau kata sandi salah, atau koneksi bermasalah.")}$("pw").value="";simpan(j.access_token);await masuk()})};
+$("baru").onsubmit=e=>{e.preventDefault();const f=e.target;jalan(async()=>{const d=Object.fromEntries(new FormData(f));d.foto=d.foto||null;d.disetujui=true;await api("/rest/v1/testimoni",{method:"POST",body:JSON.stringify(d),headers:{Prefer:"return=minimal"}});f.reset();await muat()})};
+$("tabP").onclick=()=>pilih("pesanan");$("tabT").onclick=()=>pilih("testimoni");$("muat").onclick=()=>jalan(muat);$("keluar").onclick=()=>{keluar();pesan("")};
+if(tok)jalan(masuk);
+</script></body></html>
